@@ -47,7 +47,7 @@ http://127.0.0.1:8090 을 열고, `run.sh` 가 출력한 **접속 키**를 API K
 - 브라우저 도구는 페이지를 승인 없이 연다. 페이지 속 지시에 모델이 속으면 작업 폴더나 대화 내용이 밖으로 나갈 수 있다.
 
 ## 설정
-`chat.env.example` 을 `chat.env` 로 복사해 고치거나 환경 변수를 준다. 예: `NPU=3 ./run.sh`, `MODEL=... ./run.sh`.
+`chat.env.example` 을 `chat.env` 로 복사해 고치거나 환경 변수를 준다. 예: `NPU=0 ./run.sh` (번호는 내 서버의 `furiosa-smi status` 를 보고 고른다), `MODEL=... ./run.sh`.
 이미 떠 있는 모델 서버를 쓰려면 `MODEL_URL=http://127.0.0.1:8000 ./run.sh`.
 
 ## 스킬과 도구
@@ -59,7 +59,7 @@ http://127.0.0.1:8090 을 열고, `run.sh` 가 출력한 **접속 키**를 API K
 - 파일 첨부, Search 버튼, 음성, 이어쓰기는 동작하지 않는다. 모델은 이미지를 보지 못한다.
 - 입력 처리가 초당 수백 토큰이라 긴 대화의 첫 요약은 몇 분 걸릴 수 있다.
 
-만드는 방법은 [GUIDE.md](GUIDE.md). 테스트(NPU 불필요, `install.sh` 를 마친 서버에서): `conda activate fxbx-chat && python test_bridge.py`.
+AI 에이전트에게 지시해 직접 만들려면 [PROMPTS.md](PROMPTS.md), 구조 설명은 [GUIDE.md](GUIDE.md). 테스트(NPU 불필요, `install.sh` 를 마친 서버에서): `conda activate fxbx-chat && python test_bridge.py`.
 
 ## 라이선스
 [Apache-2.0](LICENSE). `ui/` 는 chat-demo 를 빌드한 것으로 [MIT](LICENSE-chat-demo) 를 따른다.

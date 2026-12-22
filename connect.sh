@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 내 PC에서 실행: ./connect.sh [ssh 서버 이름] [서버의 chat 폴더]
-#   예) ./connect.sh my-npu-server        NPU=3 ./connect.sh my-npu-server fxbx-chat
+#   예) ./connect.sh my-npu-server        NPU=<번호> ./connect.sh my-npu-server fxbx-chat
 # 채팅이 이미 떠 있으면 터널만 열고, 아니면 서버에서 run.sh 까지 실행한다.
 set -euo pipefail
 host=${1:?사용법: ./connect.sh <ssh 서버 이름> [서버의 폴더]}
