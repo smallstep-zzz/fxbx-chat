@@ -1,0 +1,58 @@
+diff --git a/rspack.config.ts b/rspack.config.ts
+index b236b4d..33b3532 100644
+--- a/rspack.config.ts
++++ b/rspack.config.ts
+@@ -25,7 +25,7 @@ type ConfigOptions = {
+ 
+ /** 创建构建配置，支持自定义 API 地址和开发服务器选项 */
+ export const createConfig = ({
+-  apiOrigin = 'https://api.deepseek.com',
++  apiOrigin = '',
+   devServer,
+ }: ConfigOptions = {}): Configuration => ({
+   mode: dev ? 'development' : 'production',
+diff --git a/src/components/markdown/Link.tsx b/src/components/markdown/Link.tsx
+index e943bd5..91f1ff4 100644
+--- a/src/components/markdown/Link.tsx
++++ b/src/components/markdown/Link.tsx
+@@ -47,6 +47,14 @@ export const Link = memo(function Link({
+ 
+ /** Markdown 图片显示为指向图片地址的链接 */
+ export function ImageAsLink({ node }: { node: Image }) {
++  // 중계 서버의 작업 폴더 이미지만 바로 보여준다. 외부 이미지는 요청이 새지 않도록 링크로 둔다
++  if (node.url.startsWith('/files/')) {
++    return (
++      <a href={node.url} target="_blank" rel="noreferrer">
++        <img src={node.url} alt={node.alt ?? ''} style={{ maxWidth: '100%', background: '#fff' }} />
++      </a>
++    )
++  }
+   const url = sanitizeUrl(node.url)
+   return (
+     <a href={url} title={node.title ?? ''} target="_blank" rel="noreferrer">
+diff --git a/src/i18n/zh.ts b/src/i18n/zh.ts
+index d99f058..515d595 100644
+--- a/src/i18n/zh.ts
++++ b/src/i18n/zh.ts
+@@ -11,7 +11,7 @@ export const zh = {
+   sessionSaveFailed: '对话或附件尚未保存到本机，关闭页面可能丢失，请重试',
+   sessionDeleteFailed: '删除对话失败，请重试',
+   settings: '设置',
+-  appName: 'API 使用 demo',
++  appName: 'API usage demo',
+   deleteSessionModalContentTitle: '永久删除对话',
+   deleteSessionWithFilesDescription: '删除后，该对话及其中上传的文件将不可恢复。确认删除吗？',
+   cancel: '取消',
+diff --git a/src/index.html b/src/index.html
+index 91df5f9..8afc5da 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+     <meta name="theme-color" content="#ffffff" />
+-    <title>API 使用 demo</title>
++    <title>API usage demo</title>
+   </head>
+   <body>
+     <div id="root"></div>

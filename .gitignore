@@ -1,0 +1,12 @@
+chat.env
+chat.key
+*.log
+*.pid
+__pycache__/
+browser-libs/
+workspace/
+chat-demo/
+# 설치한 스킬은 올리지 않는다
+skills/*
+!skills/meeting-notes/
+!skills/warehouse/

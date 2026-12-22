@@ -1,0 +1,19 @@
+{
+  "files": {
+    "command": ["mcp-server-filesystem", "{workspace}"],
+    "auto": ["read_text_file", "list_directory", "directory_tree", "search_files", "get_file_info"],
+    "ask": ["write_file", "edit_file", "create_directory", "move_file", "delete_file"]
+  },
+  "browser": {
+    "command": ["playwright-mcp", "--headless", "--isolated", "--browser", "chromium", "--output-dir", "{workspace}"],
+    "env": {"LD_LIBRARY_PATH": "{here}/browser-libs/lib", "FONTCONFIG_FILE": "{here}/browser-libs/fonts.conf"},
+    "auto": ["browser_navigate", "browser_navigate_back", "browser_snapshot", "browser_take_screenshot", "browser_find", "browser_wait_for"],
+    "ask": ["browser_click", "browser_type", "browser_press_key", "browser_fill_form", "browser_select_option"]
+  },
+  "sculta": {
+    "command": ["sculta-mcp"],
+    "confine": ["out", "path", "paths"],
+    "auto": ["inspect", "tx"],
+    "ask": ["eval", "export"]
+  }
+}
