@@ -4,7 +4,9 @@ import re
 import sys
 import tempfile
 import threading
+import os
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -227,6 +229,12 @@ class ToolTest(unittest.TestCase):
         answer = ask(b, 'q', prompt, 'y')
         self.assertIn('](/files/p%20i.svg?v=', answer)
         self.assertTrue(answer.endswith('done'))
+
+    def test_auto_approve_runs_ask_tool_without_y(self):
+        with mock.patch.dict(os.environ, {'AUTO_APPROVE': '1'}):
+            answer = ask(self.make(call('draw'), 'done'), 'q')
+        self.assertIn('](/files/p%20i.svg?v=', answer)
+        self.assertNotIn('승인 #', answer)
 
     def test_refused_tool_does_not_run(self):
         b = self.make(call('draw'), 'ok')

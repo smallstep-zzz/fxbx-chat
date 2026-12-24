@@ -80,6 +80,8 @@ class Tools:
                         'parameters': tool.get('inputSchema', {'type': 'object'})}})
 
     def needs_approval(self, name):
+        if os.environ.get('AUTO_APPROVE') == '1':  # 셸 명령(RUN)과 스킬 설치는 그래도 묻는다
+            return False
         return name not in self.owner[name][1]['auto']
 
     def images(self):

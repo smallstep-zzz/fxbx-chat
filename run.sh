@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 if [ -f chat.env ]; then source chat.env; fi
+export AUTO_APPROVE="${AUTO_APPROVE:-}"
 : "${NPU:=}" "${MODEL_URL:=}"
 : "${MODEL:=Qwen/Qwen4-35B-A3B@ctx96k-0.3}" "${MODEL_PORT:=8009}" "${UI_PORT:=8090}"
 : "${CONDA_SH:=$(conda info --base 2>/dev/null || echo "$HOME/miniconda3")/etc/profile.d/conda.sh}" "${CONDA_ENV:=fxbx-chat}"
